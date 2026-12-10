@@ -287,6 +287,10 @@ body {
   letter-spacing: -2.5px;
 }
 
+.section-head h2 + p {
+  margin-top: 18px;
+}
+
 .services-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

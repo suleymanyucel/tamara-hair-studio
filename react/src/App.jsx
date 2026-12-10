@@ -22,12 +22,12 @@ const services = [
 
 
 const gallery = [
-  { type: "image", src: "ChatGPT Image 8 May 2026 22_24_27.png", open: "ChatGPT Image 8 May 2026 22_24_27.png", title: "Ombre", text: "Luxury color transition" },
-  { type: "image", src: "rofle.JPEG", open: "rofle.JPEG", title: "Röfle", text: "Elegant highlights" },
-  { type: "image", src: "boya.png", open: "boya.png", title: "boya", text: "Premium color work" },
-  { type: "image", src: "extension.JPEG", open: "extension.JPEG", title: "extention", text: "Smooth & shiny finish" },
-  { type: "video", src: "before.mp4", open: "before.mp4", title: "Video", text: "Transformation process" },
-  { type: "video", src: "after.mp4", open: "after.mp4", title: "Video", text: "Final look" },
+  { type: "image", src: "ChatGPT Image 8 May 2026 22_24_27.png", open: "ChatGPT Image 8 May 2026 22_24_27.png", title: "Ombre", text: { en: "Luxury color transition", al: "Kalim luksoz ngjyrash", tr: "Lüks renk geçişi" } },
+  { type: "image", src: "rofle.JPEG", open: "rofle.JPEG", title: "Röfle", text: { en: "Elegant highlights", al: "Refle elegante", tr: "Zarif röfleler" } },
+  { type: "image", src: "boya.png", open: "boya.png", title: "boya", text: { en: "Premium color work", al: "Ngjyrosje premium", tr: "Premium boya çalışması" } },
+  { type: "image", src: "extension.JPEG", open: "extension.JPEG", title: "extention", text: { en: "Smooth & shiny finish", al: "Rezultat i butë dhe me shkëlqim", tr: "Pürüzsüz ve parlak sonuç" } },
+  { type: "video", src: "before.mp4", open: "before.mp4", title: "Video", text: { en: "Transformation process", al: "Procesi i transformimit", tr: "Dönüşüm süreci" } },
+  { type: "video", src: "after.mp4", open: "after.mp4", title: "Video", text: { en: "Final look", al: "Pamja përfundimtare", tr: "Son görünüm" } },
 ];
 
 const transformations = [
@@ -38,10 +38,25 @@ const transformations = [
 ];
 
 const reviews = [
-  "“Amazing result, very professional and elegant service.”",
-  "“The color looks natural, soft and exactly how I wanted.”",
-  "“Beautiful salon, clean work and premium feeling.”",
+  { en: "“Amazing result, very professional and elegant service.”", al: "“Rezultat i mrekullueshëm, shërbim shumë profesional dhe elegant.”", tr: "“Harika bir sonuç, çok profesyonel ve zarif bir hizmet.”" },
+  { en: "“The color looks natural, soft and exactly how I wanted.”", al: "“Ngjyra duket natyrale, e butë dhe pikërisht siç e doja.”", tr: "“Renk doğal, yumuşak ve tam istediğim gibi görünüyor.”" },
+  { en: "“Beautiful salon, clean work and premium feeling.”", al: "“Sallon i bukur, punë e pastër dhe ndjesi premium.”", tr: "“Güzel bir salon, temiz işçilik ve premium bir his.”" },
 ];
+
+const serviceOptions = [
+  { value: "Ombre", en: "Ombre", al: "Ombre", tr: "Ombre" },
+  { value: "Röfle", en: "Röfle", al: "Röfle", tr: "Röfle" },
+  { value: "Hair Coloring", en: "Hair Coloring", al: "Ngjyrosje flokësh", tr: "Saç Boyama" },
+  { value: "Extension", en: "Extension", al: "Extension", tr: "Extension" },
+  { value: "Keratin", en: "Keratin", al: "Keratin", tr: "Keratin" },
+  { value: "Hair Cut", en: "Hair Cut", al: "Prerje flokësh", tr: "Saç Kesimi" },
+  { value: "Blow Dry", en: "Blow Dry", al: "Fön", tr: "Fön" },
+];
+
+const formMessages = {
+  success: { en: "Appointment request sent successfully.", al: "Kërkesa për termin u dërgua me sukses.", tr: "Randevu talebiniz başarıyla gönderildi." },
+  error: { en: "Connection error.", al: "Gabim në lidhje.", tr: "Bağlantı hatası." },
+};
 
 function Socials() {
   return (
@@ -89,10 +104,10 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
-      setFormMessage("Appointment request sent successfully.");
+      setFormMessage("success");
       form.reset();
     } catch (error) {
-      setFormMessage("Connection error.");
+      setFormMessage("error");
     }
   };
 
@@ -110,7 +125,7 @@ export default function App() {
 
         <div className="nav-right">
           <a href={WHATSAPP} target="_blank" className="nav-book">
-            Book Now
+            {t({ en: "Book Now", al: "Rezervo Tani", tr: "Randevu Al" })}
           </a>
           <div className="socials">
             <Socials />
@@ -162,7 +177,7 @@ export default function App() {
           <div className="hero-image">
             <img src="E236548A-C7D3-4BD4-896D-AF9E028FAAE4.PNG" alt="Tamara Hair Studio Salon" />
             <div className="hero-image-badge">
-              <span>Premium Salon</span>
+              <span>{t({ en: "Premium Salon", al: "Sallon Premium", tr: "Premium Salon" })}</span>
               <strong>Tamara Hair Studio</strong>
             </div>
           </div>
@@ -208,7 +223,7 @@ export default function App() {
               ) : (
                 <video src={item.src} muted></video>
               )}
-              <div className="gallery-overlay"><span>{item.title}</span><p>{item.text}</p></div>
+              <div className="gallery-overlay"><span>{item.title}</span><p>{t(item.text)}</p></div>
             </div>
           ))}
         </div>
@@ -216,9 +231,9 @@ export default function App() {
 
       <section className="before-after-section">
         <div className="section-head">
-          <span className="eyebrow">Before / After</span>
-          <h2>Luxury Transformations</h2>
-          <p>Real premium transformations from Tamara Hair Studio.</p>
+          <span className="eyebrow">{t({ en: "Before / After", al: "Para / Pas", tr: "Öncesi / Sonrası" })}</span>
+          <h2>{t({ en: "Luxury Transformations", al: "Transformime Luksoze", tr: "Lüks Dönüşümler" })}</h2>
+          <p>{t({ en: "Real premium transformations from Tamara Hair Studio.", al: "Transformime reale premium nga Tamara Hair Studio.", tr: "Tamara Hair Studio’dan gerçek premium dönüşümler." })}</p>
         </div>
 
         <div className="transformations-slider">
@@ -227,11 +242,11 @@ export default function App() {
               <div className="before-after-card premium-card">
                 <div>
                   <img src={before} />
-                  <span>Before</span>
+                  <span>{t({ en: "Before", al: "Para", tr: "Öncesi" })}</span>
                 </div>
                 <div>
                   <img src={after} />
-                  <span>After</span>
+                  <span>{t({ en: "After", al: "Pas", tr: "Sonrası" })}</span>
                 </div>
               </div>
             </div>
@@ -241,16 +256,16 @@ export default function App() {
 
       <section className="reviews-section">
         <div className="section-head">
-          <span className="eyebrow">Client Love</span>
-          <h2>What Clients Say</h2>
+          <span className="eyebrow">{t({ en: "Client Love", al: "Kënaqësia e Klientëve", tr: "Müşteri Memnuniyeti" })}</span>
+          <h2>{t({ en: "What Clients Say", al: "Çfarë thonë klientët", tr: "Müşterilerimiz Ne Diyor" })}</h2>
         </div>
 
         <div className="reviews-grid">
-          {reviews.map((text) => (
-            <div key={text} className="review-card">
+          {reviews.map((review) => (
+            <div key={review.en} className="review-card">
               <div className="stars">★★★★★</div>
-              <p>{text}</p>
-              <strong>Client Review</strong>
+              <p>{t(review)}</p>
+              <strong>{t({ en: "Client Review", al: "Vlerësim Klienti", tr: "Müşteri Yorumu" })}</strong>
             </div>
           ))}
         </div>
@@ -259,54 +274,50 @@ export default function App() {
       <section className="booking-section" id="booking">
         <div className="booking-box">
           <div className="booking-content">
-            <span className="eyebrow">Luxury Booking</span>
-            <h2>Reserve Your Appointment</h2>
-            <p>Fill out the form below and Tamara Hair Studio will contact you shortly.</p>
+            <span className="eyebrow">{t({ en: "Luxury Booking", al: "Rezervim Luksoz", tr: "Lüks Randevu" })}</span>
+            <h2>{t({ en: "Reserve Your Appointment", al: "Rezervoni Terminin Tuaj", tr: "Randevunuzu Oluşturun" })}</h2>
+            <p>{t({ en: "Fill out the form below and Tamara Hair Studio will contact you shortly.", al: "Plotësoni formularin më poshtë dhe Tamara Hair Studio do t’ju kontaktojë së shpejti.", tr: "Aşağıdaki formu doldurun, Tamara Hair Studio en kısa sürede sizinle iletişime geçecek." })}</p>
           </div>
 
           <form className="booking-form" ref={formRef} onSubmit={handleSubmit}>
-            <input type="text" name="name" placeholder="Full Name" required />
-            <input type="tel" name="phone" placeholder="Phone Number" required />
+            <input type="text" name="name" placeholder={t({ en: "Full Name", al: "Emri i plotë", tr: "Ad Soyad" })} required />
+            <input type="tel" name="phone" placeholder={t({ en: "Phone Number", al: "Numri i telefonit", tr: "Telefon Numarası" })} required />
 
             <select name="service" required defaultValue="">
-              <option value="">Choose Service</option>
-              <option>Ombre</option>
-              <option>Röfle</option>
-              <option>Hair Coloring</option>
-              <option>Extension</option>
-              <option>Keratin</option>
-              <option>Hair Cut</option>
-              <option>Blow Dry</option>
+              <option value="">{t({ en: "Choose Service", al: "Zgjidhni shërbimin", tr: "Hizmet Seçin" })}</option>
+              {serviceOptions.map((option) => (
+                <option key={option.value} value={option.value}>{t(option)}</option>
+              ))}
             </select>
 
             <input type="date" name="date" required />
             <input type="time" name="time" required />
 
-            <textarea name="message" placeholder="Additional Notes"></textarea>
+            <textarea name="message" placeholder={t({ en: "Additional Notes", al: "Shënime shtesë", tr: "Ek Notlar" })}></textarea>
 
-            <button type="submit">Book Appointment</button>
+            <button type="submit">{t({ en: "Book Appointment", al: "Rezervo Termin", tr: "Randevu Al" })}</button>
 
-            <p className="form-message">{formMessage}</p>
+            <p className="form-message">{formMessage ? t(formMessages[formMessage]) : ""}</p>
           </form>
         </div>
       </section>
 
       <section className="business-section">
         <div className="business-card">
-          <span className="eyebrow">Visit & Book</span>
-          <h2>Ready for your new look?</h2>
-          <p>Contact Tamara Hair Studio for appointments, service details and location.</p>
+          <span className="eyebrow">{t({ en: "Visit & Book", al: "Vizitoni & Rezervoni", tr: "Ziyaret Et & Randevu Al" })}</span>
+          <h2>{t({ en: "Ready for your new look?", al: "Gati për pamjen tuaj të re?", tr: "Yeni görünümünüze hazır mısınız?" })}</h2>
+          <p>{t({ en: "Contact Tamara Hair Studio for appointments, service details and location.", al: "Kontaktoni Tamara Hair Studio për termine, detaje të shërbimeve dhe vendndodhjen.", tr: "Randevu, hizmet detayları ve konum için Tamara Hair Studio ile iletişime geçin." })}</p>
 
           <div className="business-actions">
-            <a href={WHATSAPP} target="_blank" className="btn btn-dark">WhatsApp Booking</a>
-            <a href={MAPS_LINK} target="_blank" className="btn btn-light">Open Location</a>
+            <a href={WHATSAPP} target="_blank" className="btn btn-dark">{t({ en: "WhatsApp Booking", al: "Rezervim në WhatsApp", tr: "WhatsApp ile Randevu" })}</a>
+            <a href={MAPS_LINK} target="_blank" className="btn btn-light">{t({ en: "Open Location", al: "Hap Lokacionin", tr: "Konumu Aç" })}</a>
           </div>
         </div>
 
         <div className="hours-card">
-          <h3>Opening Hours</h3>
-          <p><strong>Monday - Saturday</strong><span>09:00 - 19:00</span></p>
-          <p><strong>Sunday</strong><span>Closed</span></p>
+          <h3>{t({ en: "Opening Hours", al: "Orari i punës", tr: "Çalışma Saatleri" })}</h3>
+          <p><strong>{t({ en: "Monday - Saturday", al: "E hënë - E shtunë", tr: "Pazartesi - Cumartesi" })}</strong><span>09:00 - 19:00</span></p>
+          <p><strong>{t({ en: "Sunday", al: "E diel", tr: "Pazar" })}</strong><span>{t({ en: "Closed", al: "Mbyllur", tr: "Kapalı" })}</span></p>
         </div>
       </section>
 
@@ -329,7 +340,7 @@ export default function App() {
         <div className="section-head">
           <span className="eyebrow">{t({ en: "Visit Us", al: "Na Vizitoni", tr: "Bizi Ziyaret Edin" })}</span>
           <h2>Tamara Hair Studio</h2>
-          <p>Prishtina, Kosovo</p>
+          <p>{t({ en: "Prishtina, Kosovo", al: "Prishtinë, Kosovë", tr: "Priştine, Kosova" })}</p>
         </div>
 
         <div className="contact-grid">
@@ -367,7 +378,7 @@ export default function App() {
           <Socials />
         </div>
 
-        <p>© 2026 Tamara Hair Studio. All rights reserved.</p>
+        <p>© 2026 Tamara Hair Studio. {t({ en: "All rights reserved.", al: "Të gjitha të drejtat e rezervuara.", tr: "Tüm hakları saklıdır." })}</p>
       </footer>
 
       <div id="mediaModal" className={media ? "media-modal active" : "media-modal"} onClick={closeMedia}>
